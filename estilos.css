@@ -1,0 +1,79 @@
+:root { --u: calc((100dvh - var(--barra)) / 752); --barra: 104px; --junta: 16; color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: hidden; }
+body { font: 500 17px/1.35 Poppins, "Helvetica Neue", Arial, sans-serif; }
+
+/* Las tres franjas */
+.franjas { height: calc(752 * var(--u)); display: flex; flex-direction: column; justify-content: center; gap: calc(var(--junta) * var(--u)); transition: gap .5s cubic-bezier(.3, 1.6, .5, 1); }
+.franja { position: relative; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: 0; flex: none; }
+.franja:active { cursor: grabbing; }
+.franja:focus-visible::after { content: ""; position: absolute; inset: 0; border: 4px solid #fff; mix-blend-mode: difference; pointer-events: none; }
+.f0, .f1 { height: calc(260 * var(--u)); }
+.f2 { height: calc(200 * var(--u)); }
+.celda { position: absolute; inset: 0; will-change: transform; }
+.celda > svg { position: absolute; top: 0; height: 100%; left: 68%; width: calc(480 * var(--u)); margin-left: calc(-240 * var(--u)); overflow: visible; font-family: Poppins, sans-serif; }
+.celda p { position: absolute; left: 4vw; width: calc(64vw - 240 * var(--u)); top: 50%; translate: 0 -50%; margin: 0; font-size: min(4.6vw, 78px, calc(76 * var(--u))); line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+.f0 p { font-weight: 800; font-size: min(8vw, 150px, calc(150 * var(--u))); }
+.f1 p { font-weight: 500; }
+.f2 p { font-weight: 300; }
+
+/* Cuando alguien queda completo, las franjas se juntan */
+.completo .franjas { gap: 0; }
+.completo .celda > svg { animation: salto .7s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes salto { 35% { transform: translateY(-7%); } }
+
+/* Barra */
+.barra { height: var(--barra); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px 4vw; padding: 0 4vw; }
+.barra .logo { width: 132px; display: block; }
+.mensaje { margin: 0; font-size: clamp(17px, 1.7vw, 24px); line-height: 1.25; letter-spacing: -.01em; text-wrap: balance; }
+.frase { display: none; }
+.botones { display: flex; gap: 10px; }
+button { font: inherit; font-weight: 700; min-height: 48px; padding: 0 24px; border: 0; border-radius: 99px; background: #0015e9; color: #fff; cursor: pointer; }
+button:hover { background: #fff; color: #0015e9; }
+button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+#sonido { background: #262626; font-weight: 500; }
+#sonido[aria-pressed=true] { background: #fff; color: #000; }
+
+/* Celular y ventanas angostas */
+@media (max-width: 899px) {
+  :root { --barra: 292px; --u: min(calc((100dvh - var(--barra)) / 752), calc(100vw / 470)); }
+  .celda > svg { left: 50%; }
+  .celda p { display: none; }
+  body { display: flex; flex-direction: column; }
+  .barra { height: auto; flex: 1; grid-template-columns: 1fr auto; align-content: space-evenly; gap: 10px 16px; padding: 12px 20px max(14px, env(safe-area-inset-bottom)); }
+  .frase { display: block; grid-column: 1 / -1; margin: 0; font-size: clamp(22px, 6.2vw, 34px); line-height: 1.12; letter-spacing: -.03em; min-height: 3.36em; }
+  .frase span:nth-child(1) { font-weight: 800; } .frase span:nth-child(3) { font-weight: 300; }
+  .mensaje { grid-column: 1 / -1; font-size: 16px; min-height: 2.5em; }
+  .barra .logo { width: 92px; }
+  button { padding: 0 16px; font-size: 16px; }
+}
+
+/* Vida */
+.ojo { animation: parpadeo 4.6s infinite; }
+@keyframes parpadeo { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.08); } }
+.bengala { animation: chispa .5s steps(3) infinite; } @keyframes chispa { to { transform: rotate(45deg); } }
+.cola { transform-origin: 316px 40px; animation: vaiven 1.8s ease-in-out infinite alternate; }
+.arbol { transform-origin: 337px 250px; animation: tumba 2.4s ease-in-out infinite alternate; }
+.patea { transform-origin: 280px 60px; animation: vaiven .5s ease-in-out infinite alternate; }
+.corre { transform-origin: 240px 40px; animation: vaiven .22s ease-in-out infinite alternate; }
+.abrazo { transform-origin: 200px 80px; animation: vaiven 1.1s ease-in-out infinite alternate; }
+.b2 { transform-origin: 280px 80px; animation-direction: alternate-reverse; }
+.abanico { transform-origin: 240px 236px; animation: vaiven 1.6s ease-in-out infinite alternate; }
+@keyframes vaiven { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+@keyframes tumba { from { transform: rotate(3deg); } to { transform: rotate(15deg); } }
+.gota { animation: gota 1.5s ease-in infinite; } .g2 { animation-delay: .7s; }
+@keyframes gota { from { transform: translateY(-10px); } to { transform: translateY(70px); opacity: 0; } }
+.humo { animation: humo 3s ease-in-out infinite alternate; } @keyframes humo { to { transform: translate(10px, -6px); } }
+.brilla { animation: brilla .9s steps(2) infinite; } @keyframes brilla { 50% { opacity: .3; } }
+.papel { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 5; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (max-width: 899px) { .frase { order: 1; } .mensaje { order: 2; } .barra > a { order: 3; } .botones { order: 4; } }
+
+/* Si Netlify muestra su sello abajo a la derecha, los botones le dejan sitio */
+@media (min-width: 900px) { body:has(#nl-badge-frame) .barra { padding-right: 212px; } }
+@media (max-width: 899px) {
+  :root:has(#nl-badge-frame) { --barra: 336px; }
+  body:has(#nl-badge-frame) .botones { order: 3; grid-column: 1 / -1; }
+  body:has(#nl-badge-frame) .botones button { flex: 1; }
+  body:has(#nl-badge-frame) .barra > a { order: 4; justify-self: start; align-self: center; margin: 6px 0; }
+}
